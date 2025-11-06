@@ -1,0 +1,40 @@
+{
+	"name": "okx-facilitator",
+	"version": "0.1.0",
+	"private": false,
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"clean": "rm -rf dist",
+		"build": "npm run clean && tsc -p tsconfig.json && node ./scripts/copy-assets.cjs",
+		"test": "npm run build && node --test tests/**/*.test.js",
+		"prepublishOnly": "npm run build",
+		"prepare": "npm run build"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"dependencies": {
+		"x402": "^0.7.1"
+	},
+	"devDependencies": {
+		"@types/node": "^20.14.10",
+		"typescript": "^5.4.5"
+	}
+}

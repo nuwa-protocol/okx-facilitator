@@ -1,0 +1,24 @@
+{
+	"name": "examples-okx-facilitator-hono",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "tsx src/index.ts",
+		"build": "tsc --noEmit",
+		"lint": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@hono/node-server": "^1.13.4",
+		"dotenv": "^16.4.5",
+		"hono": "^4.6.5",
+		"okx-facilitator": "file:../../packages/okx-facilitator",
+		"viem": "^2.38.6",
+		"x402": "^0.7.1"
+	},
+	"devDependencies": {
+		"@types/node": "^20",
+		"tsx": "^4.16.2",
+		"typescript": "^5"
+	}
+}
